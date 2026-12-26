@@ -1,33 +1,394 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#090d10"><title>BUSAN DIGITAL TAXIMETER</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090b0d">
+<meta name="description" content="부산 중형택시 요금 기준 개인용 택시미터기 시뮬레이터">
+<title>BUSAN TAXI METER</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090d10;color:#e5e9e9;font-family:Arial,"Apple SD Gothic Neo",sans-serif}.app{width:min(100%,1120px);margin:auto;padding:12px 14px 28px}.brand{display:flex;align-items:center;justify-content:space-between;color:#aeb7ba;font-size:11px;letter-spacing:.14em;margin:2px 2px 10px}.brand b{font-size:13px;color:#d3dddd}.housing{background:linear-gradient(145deg,#c9c4bd,#6c7071 13%,#292f32 15%,#161c20 100%);border:2px solid #7b8080;border-radius:15px;padding:8px;box-shadow:0 12px 30px #000b,inset 0 1px #fff8}.face{background:linear-gradient(145deg,#343b3e,#171d20);border:1px solid #596164;border-radius:9px;padding:8px}.topline{display:flex;align-items:center;justify-content:space-between;color:#d5d9d7;font-size:10px;letter-spacing:.09em;padding:2px 3px 8px}.indicators{display:flex;gap:7px}.led{width:24px;height:5px;border-radius:4px;background:#4b3030;box-shadow:inset 0 1px 2px #000}.led.green{background:#7cf04c;box-shadow:0 0 7px #8dff50}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px}.tab{border:1px solid #9b9b8e;border-radius:7px;text-align:center;padding:9px 1px;font-size:clamp(10px,2.6vw,15px);font-weight:900;color:#2b2925;background:linear-gradient(#f5dfc4,#c6a98c);box-shadow:inset 0 1px #fff9,0 2px 2px #0008}.tab:nth-child(2){background:linear-gradient(#b9f06d,#68a82d)}.tab:nth-child(3){background:linear-gradient(#ffdb65,#bd8b1d)}.tab:nth-child(4){background:linear-gradient(#f3d2b5,#bb987f)}.tab:nth-child(5){background:linear-gradient(#6be6dc,#168f91)}.tab.active{outline:2px solid #fff2;filter:brightness(1.18)}.display{background:linear-gradient(180deg,#101a1d,#050b0e);border:2px solid #3b494c;border-radius:8px;padding:9px 10px 8px;box-shadow:inset 0 0 18px #000,0 1px #ffffff18}.display-label{font-size:10px;color:#7e9b9d;letter-spacing:.08em}.readout{height:clamp(128px,28vw,240px);display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,22px);overflow:hidden}.horse{width:clamp(72px,17vw,170px);height:auto;flex:0 0 22%;fill:#b9c5c4;filter:drop-shadow(0 0 5px #a5ffff55);opacity:.92}.digits{display:flex;align-items:baseline;justify-content:center;min-width:0;flex:1;color:#16dce0;font-family:"Courier New",monospace;font-size:clamp(53px,13.7vw,145px);font-weight:900;letter-spacing:-.095em;line-height:1;text-shadow:0 0 3px #13e5e9,0 0 15px #00cfd566;white-space:nowrap}.digits:after{content:"";position:absolute}.won{font-size:clamp(13px,3vw,24px);color:#b7c7c6;font-weight:bold;align-self:center}.running .horse{animation:horse-run .24s infinite alternate ease-in-out}@keyframes horse-run{from{transform:translateY(2px)}to{transform:translateY(-4px) scale(1.025)}}.base-info{text-align:center;font-size:10px;color:#aab6b5;padding:1px 0 5px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:5px}.metric{background:linear-gradient(#20282b,#101619);border:1px solid #3a4447;padding:8px 7px;min-width:0}.metric:first-child{border-radius:6px 0 0 6px}.metric:last-child{border-radius:0 6px 6px 0}.metric label{display:block;color:#aab5b4;font-size:clamp(10px,2.5vw,13px);margin-bottom:6px}.metric strong{display:block;text-align:center;color:#17dce0;font:700 clamp(17px,4.5vw,34px) "Courier New",monospace;white-space:nowrap;text-shadow:0 0 7px #00e5e555}.bottomline{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:9px 4px 2px;color:#aeb7b7;font-size:10px}.trip-state{display:flex;align-items:center;gap:5px}.state-dot{width:8px;height:8px;border-radius:50%;background:#6b3030}.running .state-dot{background:#4eea79;box-shadow:0 0 8px #4eea79}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}.btn{border:1px solid #62696a;border-radius:7px;min-height:46px;background:linear-gradient(#42494b,#252c2f);color:#f0f2ef;font-weight:800;font-size:clamp(12px,3vw,15px)}.btn.start{background:linear-gradient(#a9ed55,#5f9c27);color:#14200b;border-color:#a9db70}.btn.stop{background:linear-gradient(#f2c45e,#a87a1e);color:#241a06}.btn:disabled{opacity:.35}.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.extra{min-height:40px;border:1px solid #555e60;border-radius:7px;background:#20282b;color:#e1e8e6;font-weight:700;font-size:clamp(10px,2.7vw,13px)}.extra.on{border-color:#72d89d;color:#83efb0}.notice{color:#b4c2c0;font-size:11px;min-height:17px;margin:9px 3px 0}.disclaimer{font-size:10px;line-height:1.65;color:#758184;margin:13px 3px}.@media(min-width:700px){.app{padding-top:25px}.face{padding:15px}.readout{height:245px}.controls{margin-top:16px}.btn{min-height:55px}.extra{min-height:48px}}
-</style></head><body><main class="app" id="app">
-<header class="brand"><b>KOREA DIGITAL TAXIMETER</b><span class="indicators"><i class="led" id="emptyLed"></i><i class="led green" id="driveLed"></i><i class="led" id="surchargeLed"></i></span><span id="clock">--:--</span></header>
-<section class="housing"><div class="face">
-<nav class="tabs"><span class="tab" id="emptyTab">빈 차</span><span class="tab active" id="driveTab">주 행</span><span class="tab" id="extraTab">할 증</span><span class="tab">예 약</span><span class="tab">호 출</span></nav>
-<div class="display"><div class="display-label">요금 · 주행</div>
-<div class="readout">
-<svg class="horse" id="horse" viewBox="0 0 180 110" role="img" aria-label="달리는 말"><path d="M8 76 24 68 39 48 57 43 70 30 85 34 98 20 112 25 120 12 135 16 143 31 135 43 119 42 108 55 119 66 145 67 165 84 154 90 130 81 111 80 96 90 81 91 65 78 52 81 40 103 29 105 34 82 21 88 10 88Z"/><path d="m76 83-7 22-9 2 2-25m48-8 8 23-5 8-11-23m-57-26-9-18 5-8 17 19m67-38 8-12 5 1-2 16" /></svg>
-<div class="digits" id="fare">4,800</div><span class="won">원</span></div>
-<div class="base-info" id="rule">기본요금 4,800원 (2.00 km)</div></div>
-<div class="metrics"><div class="metric"><label>주행거리</label><strong id="distance">0.00 km</strong></div><div class="metric"><label>주행 시간</label><strong id="elapsed">00:00</strong></div><div class="metric"><label>저속 시간</label><strong id="slowTime">00:00</strong></div></div>
-<div class="bottomline"><span class="trip-state"><i class="state-dot"></i><span id="state">운행 대기</span></span><span id="speed">속도 0 km/h</span><span id="gps">GPS 대기</span></div></div></section>
-<div class="controls"><button class="btn start" id="start">운행 시작</button><button class="btn stop" id="stop" disabled>운행 종료</button><button class="btn" id="reset">초기화</button></div>
-<div class="extras"><button class="extra" id="night">심야 할증 OFF</button><button class="extra" id="outtown">시외 할증 OFF</button><button class="extra" id="demo">시험 주행 +1km</button></div>
-<div class="notice" id="notice">운행 시작을 누르면 GPS 속도와 거리를 표시합니다.</div>
-<p class="disclaimer">개인용 택시미터기 시뮬레이터입니다. 실제 영업용 검정 택시미터기가 아니며 법정 요금 산정·결제·영업에 사용할 수 없습니다. GPS 권한을 허용하면 실제 위치 변화로 주행거리와 속도를 계산합니다. 시험 주행은 테스트용 거리 추가 기능이며 0~2km까지 기본요금이 유지됩니다.</p>
-</main>
-<script>(()=>{const $=id=>document.getElementById(id);const BASE=4800,BASE_M=2000,STEP_M=132,STEP_FARE=100,SLOW=15;let running=false,dist=0,speed=0,elapsed=0,slowMs=0,startAt=0,last=null,watch=null,timer=null,night=false,out=false,simulated=false;
-const pad=n=>String(n).padStart(2,"0"),fmt=n=>Math.floor(n).toLocaleString("ko-KR"),clock=()=>new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}),timeFmt=ms=>pad(Math.floor(ms/60000))+":"+pad(Math.floor(ms/1000)%60);
-function surcharge(){const h=new Date().getHours();return (night?(h>=0&&h<2?.3:.2):0)+(out?.3:0)}
-function fare(){const steps=Math.floor(Math.max(0,dist-BASE_M)/STEP_M);return Math.round(BASE*(1+surcharge()))+steps*STEP_FARE}
-function render(){$("fare").textContent=fmt(fare());$("distance").textContent=(dist/1000).toFixed(2)+" km";$("elapsed").textContent=timeFmt(elapsed);$("slowTime").textContent=timeFmt(slowMs);$("speed").textContent="속도 "+speed.toFixed(0)+" km/h";$("clock").textContent=clock();$("state").textContent=running?"주행 중":"운행 대기";$("gps").textContent=simulated?"시험 주행":watch!==null?"GPS 연결":"GPS 대기";$("app").classList.toggle("running",running);$("start").disabled=running;$("stop").disabled=!running;$("night").textContent="심야 할증 "+(night?"ON":"OFF");$("outtown").textContent="시외 할증 "+(out?"ON":"OFF");$("night").classList.toggle("on",night);$("outtown").classList.toggle("on",out);$("surchargeLed").classList.toggle("green",night||out);$("driveLed").classList.toggle("green",running);$("rule").textContent=dist<=BASE_M?"기본요금 4,800원 (2.00 km)":"기본거리 초과 · 132m당 100원"}
-function hav(a,b,c,d){const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,z=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(z))}
-function onPosition(p){if(!running)return;const c=p.coords;if(c.accuracy>70)return;const t=p.timestamp||Date.now();let v=c.speed!=null&&c.speed>=0?c.speed*3.6:0;if(last){const dt=(t-last.t)/1000,d=hav(last.lat,last.lon,c.latitude,c.longitude);if(dt>0&&dt<20&&d<250){if(c.speed==null||c.speed<0)v=d/dt*3.6;dist+=d}}speed=Math.max(0,Math.min(200,v));last={lat:c.latitude,lon:c.longitude,t};$("notice").textContent="GPS 수신 중 · 정확도 "+Math.round(c.accuracy)+"m";render()}
-function start(){if(running)return;running=true;dist=0;speed=0;elapsed=0;slowMs=0;startAt=Date.now();last=null;simulated=false;if(navigator.geolocation){watch=navigator.geolocation.watchPosition(onPosition,()=>{$("gps").textContent="GPS 오류"},{enableHighAccuracy:true,maximumAge:500,timeout:10000})}timer=setInterval(()=>{if(!running)return;const now=Date.now(),dt=now-startAt-elapsed;elapsed=now-startAt;if(speed<=SLOW)slowMs+=Math.max(0,dt);render()},500);$("notice").textContent="운행 시작 · GPS 속도를 확인합니다.";render()}
-function stop(){if(!running)return;running=false;if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;clearInterval(timer);speed=0;$("notice").textContent="운행 종료 · 최종 요금 "+fmt(fare())+"원";render()}
-function reset(){stop();dist=0;speed=0;elapsed=0;slowMs=0;night=false;out=false;simulated=false;$("notice").textContent="초기화 완료";render()}
-$("start").onclick=start;$("stop").onclick=stop;$("reset").onclick=reset;
-$("demo").onclick=()=>{if(!running){$("notice").textContent="먼저 운행 시작을 눌러주세요.";return}dist+=1000;speed=35;simulated=true;$("notice").textContent="시험 주행 1km 추가 · 2km까지 기본요금 유지";render()};
-$("night").onclick=()=>{night=!night;render()};$("outtown").onclick=()=>{out=!out;render()};setInterval(()=>{$("clock").textContent=clock()},1000);render()})();</script></body></html>
+:root{
+ --bg:#080a0c;--case:#161a1d;--case2:#20262a;--line:#343d42;--muted:#8d999e;
+ --lcd:#c9f5e5;--lcd2:#79e9bf;--green:#35d49a;--amber:#ffcb67;--red:#ff6868;
+ --blue:#80d7ec;--white:#f3f7f6;--shadow:0 14px 35px #0008;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+body{overflow:auto}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+.app{min-height:100dvh;max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;gap:14px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-weight:800;font-size:clamp(13px,1.5vw,18px)}
+.brand-mark{width:38px;height:30px;border:2px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-size:12px;box-shadow:0 0 14px #35d49a33}
+.header-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.chip{border:1px solid var(--line);background:#121619;color:#c7d0d2;border-radius:6px;padding:8px 11px;font-size:12px;letter-spacing:.04em}
+.chip.live{border-color:#278d69;color:#8cf0c3}.chip.warn{border-color:#8e6730;color:#ffd18b}
+.meter-shell{background:linear-gradient(145deg,#22282c,#111518 60%,#202529);border:1px solid #41494d;border-radius:20px;padding:clamp(12px,2vw,24px);box-shadow:var(--shadow),inset 0 1px #ffffff12}
+.meter-inner{border:1px solid #45534e;background:linear-gradient(180deg,#08120f,#0b1713 70%,#08100e);border-radius:13px;padding:clamp(14px,2.6vw,30px);box-shadow:inset 0 0 35px #000,0 0 0 5px #0d1113;position:relative;overflow:hidden}
+.meter-inner:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff04 0,#ffffff04 1px,transparent 1px,transparent 4px);pointer-events:none}
+.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#91b8a7;font-size:clamp(10px,1.15vw,14px);letter-spacing:.13em;position:relative}
+.lcd-top .model{font-weight:700}
+.running-light{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#52615b;box-shadow:0 0 0 3px #52615b22}
+.is-running .dot{background:#55f0a9;box-shadow:0 0 12px #55f0a9}
+.fare-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,25px);padding:clamp(16px,3vw,38px) 0 12px;position:relative}
+.fare{font-family:"Courier New",monospace;font-weight:700;font-size:clamp(76px,14vw,174px);line-height:.92;letter-spacing:-.075em;color:var(--lcd);text-shadow:0 0 8px #b5ffe633,0 0 28px #53dfa044;font-variant-numeric:tabular-nums;white-space:nowrap}
+.currency{font-size:clamp(22px,3vw,42px);font-weight:700;color:#9bdcc1;padding-bottom:8px}
+.fare-sub{display:flex;justify-content:center;gap:clamp(16px,4vw,52px);flex-wrap:wrap;color:#82bda3;font-size:clamp(11px,1.2vw,15px);letter-spacing:.08em;position:relative}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#27352f;border:1px solid #2b4137;border-radius:10px;overflow:hidden;margin-top:clamp(14px,2vw,24px);position:relative}
+.info{background:#0b1511;padding:clamp(10px,1.4vw,18px);min-width:0}
+.info-label{font-size:clamp(10px,1vw,13px);color:#8da99a;letter-spacing:.06em;margin-bottom:8px}
+.info-value{font-family:"Courier New",monospace;color:#d8f6e9;font-size:clamp(18px,2.5vw,31px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.info-value small{font-family:Arial,sans-serif;font-size:.48em;color:#9ab5a8;margin-left:4px}
+.control-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:1px solid #566168;border-radius:9px;min-height:66px;padding:12px 16px;color:#101719;font-weight:800;font-size:clamp(15px,1.55vw,20px);box-shadow:inset 0 1px #ffffff66,0 4px 0 #0005;transition:filter .12s,transform .12s}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px #ffffff44,0 2px 0 #0005}
+.btn:disabled{filter:grayscale(.7);opacity:.38;cursor:not-allowed}
+.btn-start{background:linear-gradient(#9cebd1,#53c99e);border-color:#6ad8ad}
+.btn-stop{background:linear-gradient(#ffdb8e,#e9ad48);border-color:#f0c36f}
+.btn-reset{background:linear-gradient(#c6d3da,#8e9ca4);border-color:#a8b7be}
+.btn-demo{background:linear-gradient(#a9dff1,#69b8d4);border-color:#80c9e2}
+.side-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side-btn{border:1px solid #3b464b;border-radius:9px;background:linear-gradient(#252d31,#171d20);color:#e0e7e6;min-height:54px;padding:10px;font-size:clamp(12px,1.1vw,15px);font-weight:700}
+.side-btn.active{border-color:#b88943;color:#ffd68f;background:linear-gradient(#44341d,#211b13)}
+.side-btn small{display:block;font-size:10px;color:#8f9da0;font-weight:400;margin-top:4px}
+.statusline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:#111619;color:#9eaaad;font-size:12px}
+.statusline strong{color:#dce5e4;font-weight:700}
+.horse-stage{width:clamp(92px,19vw,190px);height:clamp(72px,13vw,140px);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.horse-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #00e6d8aa)}
+.horse-body{fill:#c8d5d4}
+.horse-leg{fill:#c8d5d4;transform-box:fill-box;transform-origin:top center}
+.is-running .horse-body{animation:horse-bounce var(--horse-speed,.32s) infinite ease-in-out}
+.is-running .leg-front-a{animation:leg-front-a var(--horse-speed,.32s) infinite ease-in-out}
+.is-running .leg-front-b{animation:leg-front-b var(--horse-speed,.32s) infinite ease-in-out}
+.is-running .leg-back-a{animation:leg-back-a var(--horse-speed,.32s) infinite ease-in-out}
+.is-running .leg-back-b{animation:leg-back-b var(--horse-speed,.32s) infinite ease-in-out}
+@keyframes horse-bounce{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+@keyframes leg-front-a{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-38deg)}}
+@keyframes leg-front-b{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(30deg)}}
+@keyframes leg-back-a{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(35deg)}}
+@keyframes leg-back-b{0%,100%{transform:rotate(34deg)}50%{transform:rotate(-28deg)}}to{transform:translateY(-3px) rotate(2deg)}}
+.bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667276;font-size:11px}
+.details{border:1px solid var(--line);border-radius:9px;background:#111619;padding:0 14px}
+.details summary{padding:13px 0;cursor:pointer;color:#cbd4d3;font-size:13px;font-weight:700}
+.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 0 14px}
+.setting{font-size:11px;color:#94a0a3}.setting b{display:block;color:#e4e9e7;font-size:13px;margin-top:4px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:10}
+.modal-backdrop.show{display:grid}
+.modal{width:min(520px,100%);background:#1a2023;border:1px solid #465157;border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.modal h2{font-size:19px;margin:0 0 14px}.modal p{color:#bdc7c8;line-height:1.6;font-size:14px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal-actions button{padding:12px 18px;border-radius:7px;border:1px solid #556168;background:#2b353a;color:white}
+#notice{color:#9dc9b6}
+@media(min-width:900px) and (orientation:landscape){
+ body{overflow:hidden}
+ .app{height:100dvh;min-height:0;padding:clamp(12px,1.6vw,24px) clamp(20px,2.8vw,42px);gap:clamp(8px,1.2vh,14px)}
+ .header{min-height:34px}
+ .meter-shell{flex:1;min-height:0;display:flex}
+ .meter-inner{width:100%;display:flex;flex-direction:column;justify-content:center}
+ .fare{font-size:clamp(100px,12.5vw,190px)}
+ .info-grid{margin-top:clamp(12px,1.7vh,22px)}
+ .control-layout{grid-template-columns:1.5fr 1fr}
+ .btn{min-height:clamp(62px,8.5vh,88px)}
+ .side-btn{min-height:clamp(54px,7vh,74px)}
+ .statusline{min-height:42px}
+ .details{flex:0 0 auto}
+ .details[open]{max-height:24vh;overflow:auto}
+ .bottom{min-height:18px}
+}
+@media(max-width:700px){
+ .app{padding:12px;gap:10px}
+ .info-grid{grid-template-columns:repeat(2,1fr)}
+ .control-layout{grid-template-columns:1fr}
+ .controls{gap:9px}.btn{min-height:58px}
+ .side-controls{grid-template-columns:repeat(2,1fr)}
+ .fare{font-size:clamp(66px,18vw,105px)}
+ .settings{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="header">
+  <div class="brand"><span class="brand-mark">TX</span><span>BUSAN TAXI METER <span style="color:#68777a;font-weight:400">/ 개인용 미터 시뮬레이터</span></span></div>
+  <div class="header-right">
+   <span class="chip" id="clock">--:--:--</span>
+   <span class="chip warn" id="gpsBadge">GPS 대기</span>
+  </div>
+ </header>
+
+ <section class="meter-shell">
+  <div class="meter-inner" id="meterPanel">
+   <div class="lcd-top">
+    <span class="model">부산 중형택시 · STANDARD</span>
+    <span class="running-light"><span class="dot"></span><span class="dot"></span><span id="runLabel">READY</span></span>
+   </div>
+   <div class="fare-row">
+    <div class="horse-stage" aria-label="달리는 말 애니메이션">
+     <svg class="horse-svg" viewBox="0 0 220 130" role="img" aria-label="질주하는 말">
+      <g class="horse-body">
+       <path fill="#c8d5d4" d="M43 61 L22 51 L8 59 L18 42 L38 35 L57 19 L78 24 L91 12 L105 25 L129 27 Q148 18 160 28 L176 21 L190 25 L183 39 L166 45 Q159 58 146 62 L135 69 L116 72 L93 67 L73 75 L57 70 Z"/>
+       <path fill="#c8d5d4" d="M151 31 Q158 7 178 8 L192 15 L204 13 L199 25 L185 32 L173 47 L160 46 Z"/>
+       <path fill="#c8d5d4" d="M48 49 Q21 30 8 42 Q24 40 34 58 Q19 62 4 56 Q19 76 48 65 Z"/>
+       <path fill="#c8d5d4" d="M88 25 Q78 6 65 8 L74 23 L58 17 L72 34 Z"/>
+      </g>
+      <g class="horse-leg leg-front-a"><path class="horse-leg" d="M126 65 L137 68 L150 94 L169 105 L164 111 L143 103 L127 82 Z"/></g>
+      <g class="horse-leg leg-front-b"><path class="horse-leg" d="M140 64 L150 65 L151 91 L139 111 L131 108 L138 88 Z"/></g>
+      <g class="horse-leg leg-back-a"><path class="horse-leg" d="M68 67 L81 68 L78 91 L62 108 L53 104 L66 84 Z"/></g>
+      <g class="horse-leg leg-back-b"><path class="horse-leg" d="M82 67 L92 67 L102 88 L94 111 L85 109 L91 88 Z"/></g>
+     </svg>
+    </div>
+    <div class="fare" id="fare">4,800</div><div class="currency">원</div>
+   </div>
+   <div class="fare-sub">
+    <span id="fareMode">기본요금</span>
+    <span id="surchargeLabel">할증 0%</span>
+    <span id="tripState">운행 대기</span>
+   </div>
+   <div class="info-grid">
+    <div class="info"><div class="info-label">주행 거리</div><div class="info-value" id="distance">0.00<small>km</small></div></div>
+    <div class="info"><div class="info-label">현재 속도</div><div class="info-value" id="speed">0.0<small>km/h</small></div></div>
+    <div class="info"><div class="info-label">경과 시간</div><div class="info-value" id="elapsed">00:00:00</div></div>
+    <div class="info"><div class="info-label">추가 요금</div><div class="info-value" id="extra">0<small>원</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="control-layout">
+  <div class="controls">
+   <button class="btn btn-start" id="start">운행 시작</button>
+   <button class="btn btn-stop" id="stop" disabled>운행 종료</button>
+   <button class="btn btn-reset" id="reset">초기화</button>
+   <button class="btn btn-demo" id="demo">시험 주행 +132m</button>
+  </div>
+  <div class="side-controls">
+   <button class="side-btn" id="outtown">시외 할증 OFF<small>사업구역 외 운행 시</small></button>
+   <button class="side-btn" id="gpsMode">GPS 자동 모드<small>GPS 미수신 시 시간환산</small></button>
+  </div>
+ </section>
+
+ <div class="statusline">
+  <span><strong>운행 상태</strong>　<span id="message">운행 시작을 누르면 미터기가 작동합니다.</span></span>
+  <span><strong>요금 기준</strong>　2km / 4,800원 · 132m 또는 33초 / 100원</span>
+ </div>
+
+ <details class="details">
+  <summary>요금 기준 및 계산 안내</summary>
+  <div class="settings">
+   <div class="setting">기본요금<b>4,800원 / 2km</b></div>
+   <div class="setting">주행요금<b>132m마다 100원</b></div>
+   <div class="setting">시간요금<b>33초마다 100원 (15km/h 이하)</b></div>
+   <div class="setting">심야 할증<b>23~24시·02~04시 20%</b></div>
+   <div class="setting">심야 할증<b>24~02시 30%</b></div>
+   <div class="setting">시외 / 복합<b>30% / 40~50%</b></div>
+  </div>
+  <p style="font-size:11px;line-height:1.6;color:#849194;margin:0 0 14px">GPS 연결 시 15km/h 초과 구간은 실제 거리, 15km/h 이하 구간은 시간환산거리로 누적합니다. 기본 2km 상당 이후 132m마다 100원입니다. GPS가 끊기거나 사용할 수 없으면 이동거리는 멈추고 33초당 132m에 해당하는 시간환산거리로 계산합니다. 실제 영업용 검정 미터기의 펄스·절사·복합 계산과 완전히 동일하지 않은 개인용 시뮬레이터입니다.</p>
+ </details>
+
+ <footer class="bottom"><span>BUSAN · MEDIUM TAXI · PERSONAL SIMULATOR</span><span id="footerStatus">LOCAL TIME AUTO SURCHARGE</span></footer>
+</div>
+
+<div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2>운행 종료 내역</h2>
+  <p id="receiptText"></p>
+  <div class="modal-actions"><button id="closeReceipt">확인</button></div>
+ </div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const TARIFF={base:4800,baseDistanceM:2000,distanceStepM:132,timeStepSec:33,stepFare:100,slowLimitKmh:15};
+let state={
+ running:false,startedAt:0,elapsedMs:0,distanceM:0,speedKmh:0,lastFix:null,
+ distanceRemainder:0,timeRemainder:0,meterDistanceM:0,fareSteps:0,baseFare:4800,extraFare:0,totalFare:4800,
+ gpsAvailable:false,gpsEverFixed:false,lastGpsAt:0,watchId:null,timerId:null,lastTick:0,
+ outtown:false,manualGpsFallback:false,tripStartedAt:null
+};
+const fmt=n=>Math.round(n).toLocaleString("ko-KR");
+const pad=n=>String(n).padStart(2,"0");
+function localMinutes(date=new Date()){return date.getHours()*60+date.getMinutes()+date.getSeconds()/60}
+function surchargeRate(date=new Date()){
+ const mins=localMinutes(date), night=mins>=1380||mins<240;
+ if(night&&state.outtown)return mins>=0&&mins<120?0.50:0.40;
+ if(night)return mins>=0&&mins<120?0.30:0.20;
+ return state.outtown?0.30:0;
+}
+function addFareStep(at=new Date()){
+ const rate=surchargeRate(at);
+ state.extraFare+=Math.round(TARIFF.stepFare*(1+rate));
+ state.totalFare=state.baseFare+state.extraFare;
+ state.fareSteps++;
+}
+function addMeterProgress(meters,at=new Date()){
+ state.meterDistanceM+=meters;
+ while(state.meterDistanceM>=TARIFF.baseDistanceM+(state.fareSteps+1)*TARIFF.distanceStepM){
+  addFareStep(at);
+ }
+}
+function currentElapsedMs(){return state.elapsedMs+(state.running?Date.now()-state.startedAt:0)}
+function timeText(ms){
+ const sec=Math.floor(ms/1000);
+ return pad(Math.floor(sec/3600))+":"+pad(Math.floor(sec%3600/60))+":"+pad(sec%60);
+}
+function setMessage(msg){$("message").textContent=msg}
+function draw(){
+ const rate=surchargeRate();
+ const gallopDuration=Math.max(.12,Math.min(.8,.8-(state.speedKmh/180)*.68));
+ document.documentElement.style.setProperty("--horse-speed",gallopDuration.toFixed(2)+"s");
+ const baseSurcharge=Math.floor(TARIFF.base*rate);
+ state.totalFare=TARIFF.base+baseSurcharge+state.extraFare;
+ $("fare").textContent=fmt(state.totalFare);
+ $("distance").innerHTML=(state.distanceM/1000).toFixed(2)+"<small>km</small>";
+ $("speed").innerHTML=state.speedKmh.toFixed(1)+"<small>km/h</small>";
+ $("elapsed").textContent=timeText(currentElapsedMs());
+ $("extra").innerHTML=fmt(state.extraFare)+"<small>원</small>";
+ $("surchargeLabel").textContent="현재 할증 "+Math.round(rate*100)+"%";
+ $("fareMode").textContent=state.gpsAvailable?(state.speedKmh>TARIFF.slowLimitKmh?"주행 거리요금":"저속 거리+시간요금"):"GPS 미수신 · 시간요금";
+ $("tripState").textContent=state.running?"운행 중":"운행 대기";
+ $("runLabel").textContent=state.running?"METER ON":"READY";
+ $("meterPanel").classList.toggle("is-running",state.running);
+ $("app").classList.toggle("is-running",state.running);
+ $("start").disabled=state.running;
+ $("stop").disabled=!state.running;
+ $("outtown").classList.toggle("active",state.outtown);
+ $("outtown").innerHTML=(state.outtown?"시외 할증 ON":"시외 할증 OFF")+"<small>사업구역 외 운행 시</small>";
+ $("gpsBadge").textContent=state.gpsAvailable?"GPS 연결":"GPS 시간모드";
+ $("gpsBadge").className="chip "+(state.gpsAvailable?"live":"warn");
+ $("gpsMode").innerHTML=(state.manualGpsFallback?"시간요금 강제":"GPS 자동 모드")+"<small>"+(state.manualGpsFallback?"GPS 거리 측정 중지":"미수신 시 시간환산")+"</small>";
+ $("clock").textContent=new Date().toLocaleTimeString("ko-KR",{hour12:false});
+}
+function startGps(){
+ if(state.manualGpsFallback){state.gpsAvailable=false;return}
+ if(!("geolocation" in navigator)){state.gpsAvailable=false;setMessage("이 브라우저는 GPS를 지원하지 않아 시간요금 모드로 운행합니다.");return}
+ try{
+  state.watchId=navigator.geolocation.watchPosition(onPosition,onGpsError,{
+   enableHighAccuracy:true,maximumAge:1000,timeout:10000
+  });
+ }catch(err){
+  state.gpsAvailable=false;state.speedKmh=0;
+  setMessage("GPS 접근 불가 · 시간요금 모드로 계속 계산합니다.");
+ }
+}
+function onPosition(pos){
+ if(!state.running)return;
+ const c=pos.coords, now=pos.timestamp||Date.now();
+ if(c.accuracy>60){setMessage("GPS 정확도가 낮습니다. 시간요금 모드로 계산 중입니다.");return}
+ const current={lat:c.latitude,lon:c.longitude,time:now};
+ if(state.lastFix){
+  const dt=(now-state.lastFix.time)/1000;
+  const meters=haversine(state.lastFix.lat,state.lastFix.lon,current.lat,current.lon);
+  if(dt>0&&dt<20&&meters<250){
+   const derived=meters/dt*3.6;
+   const raw=c.speed!=null&&Number.isFinite(c.speed)&&c.speed>=0?c.speed*3.6:derived;
+   state.speedKmh=Math.max(0,Math.min(180,raw));
+   state.distanceM+=meters;
+   // Reference-model behavior: measured distance always drains the meter counter.
+   // At <=15 km/h, the timer additionally drains the counter using 132m / 33s.
+   addMeterProgress(meters,new Date(now));
+  }else if(dt>=20){state.speedKmh=0}
+ }else{
+  state.speedKmh=c.speed!=null&&c.speed>=0?c.speed*3.6:0;
+ }
+ state.lastFix=current;state.gpsAvailable=true;state.gpsEverFixed=true;state.lastGpsAt=Date.now();
+ setMessage("GPS 위치 수신 중 · 정확도 "+Math.round(c.accuracy)+"m");
+ draw();
+}
+function onGpsError(err){
+ state.gpsAvailable=false;state.speedKmh=0;state.lastFix=null;
+ const reason=err&&err.code===1?"위치 권한이 거부됨":err&&err.code===2?"GPS 위치를 확인할 수 없음":"GPS 응답 시간 초과";
+ setMessage(reason+" · 시간요금 모드로 계속 계산합니다.");
+ draw();
+}
+function haversine(lat1,lon1,lat2,lon2){
+ const R=6371000,p=Math.PI/180,dLat=(lat2-lat1)*p,dLon=(lon2-lon1)*p;
+ const a=Math.sin(dLat/2)**2+Math.cos(lat1*p)*Math.cos(lat2*p)*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function tick(){
+ const now=Date.now(),dt=Math.max(0,(now-state.lastTick)/1000);
+ state.lastTick=now;
+ if(!state.running)return;
+ if(state.gpsAvailable && now-state.lastGpsAt>12000){
+  state.gpsAvailable=false;state.speedKmh=0;state.lastFix=null;
+  setMessage("GPS 신호 끊김 · 시간요금 모드로 자동 전환");
+ }
+ // 한국형 미터기 계산 구조 참고:
+ // GPS 이동거리는 속도와 관계없이 카운터에서 차감하고,
+ // 15km/h 이하일 때는 132m / 33초의 시간환산 거리도 추가 차감합니다.
+ // GPS 미수신 시에는 실제 거리값이 없으므로 시간환산 거리만 차감합니다.
+ if(!state.gpsAvailable || state.speedKmh<=TARIFF.slowLimitKmh){
+  addMeterProgress(dt*(TARIFF.distanceStepM/TARIFF.timeStepSec),new Date(now));
+ }
+ draw();
+}
+function start(){
+ if(state.running)return;
+ state.running=true;state.startedAt=Date.now();state.lastTick=Date.now();
+ state.tripStartedAt=new Date();state.lastFix=null;state.gpsAvailable=false;
+ state.distanceM=0;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;
+ state.extraFare=0;state.baseFare=Math.round(TARIFF.base*(1+surchargeRate(state.tripStartedAt)));
+ state.totalFare=state.baseFare;state.elapsedMs=0;
+ startGps();
+ state.timerId=setInterval(tick,250);
+ setMessage("미터기 작동 중 · GPS가 없어도 시간환산거리는 누적됩니다.");
+ draw();
+}
+function stop(){
+ if(!state.running)return;
+ state.elapsedMs=currentElapsedMs();state.running=false;state.speedKmh=0;
+ if(state.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(state.watchId);
+ state.watchId=null;state.lastFix=null;
+ if(state.timerId!==null)clearInterval(state.timerId);state.timerId=null;
+ const elapsed=timeText(state.elapsedMs);
+ $("receiptText").innerHTML="총 요금 <b style='color:#a7f1d0;font-size:25px'>"+fmt(state.totalFare)+"원</b><br>주행거리 "+(state.distanceM/1000).toFixed(2)+"km<br>운행시간 "+elapsed+"<br>추가요금 "+fmt(state.extraFare)+"원";
+ $("receiptModal").classList.add("show");
+ setMessage("운행 종료 · 총 "+fmt(state.totalFare)+"원");
+ draw();
+}
+function reset(){
+ if(state.running){
+  if(state.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(state.watchId);
+  if(state.timerId!==null)clearInterval(state.timerId);
+ }
+ state.running=false;state.startedAt=0;state.elapsedMs=0;state.distanceM=0;state.speedKmh=0;
+ state.lastFix=null;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;state.extraFare=0;
+ state.baseFare=TARIFF.base;state.totalFare=TARIFF.base;state.gpsAvailable=false;state.lastGpsAt=0;
+ state.watchId=null;state.timerId=null;state.outtown=false;state.manualGpsFallback=false;
+ $("receiptModal").classList.remove("show");
+ setMessage("초기화 완료 · 운행 시작을 누르면 미터기가 작동합니다.");
+ draw();
+}
+$("start").addEventListener("click",start);
+$("stop").addEventListener("click",stop);
+$("reset").addEventListener("click",reset);
+$("outtown").addEventListener("click",()=>{state.outtown=!state.outtown;setMessage(state.outtown?"시외 할증 30% 설정":"시외 할증 해제");draw()});
+$("gpsMode").addEventListener("click",()=>{
+ state.manualGpsFallback=!state.manualGpsFallback;
+ if(state.running){
+  if(state.manualGpsFallback){
+   if(state.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(state.watchId);
+   state.watchId=null;state.gpsAvailable=false;state.speedKmh=0;state.lastFix=null;
+   setMessage("시간요금 강제 모드 · GPS 거리 측정 중지");
+  }else{startGps();setMessage("GPS 자동 모드로 전환");}
+ }
+ draw();
+});
+$("demo").addEventListener("click",()=>{
+ if(!state.running){setMessage("시험 주행을 하려면 먼저 운행 시작을 누르세요.");return}
+ state.gpsAvailable=true;state.lastGpsAt=Date.now();state.speedKmh=35;
+ state.distanceM+=132;addMeterProgress(132,new Date());
+ setMessage("시험용 거리 132m를 추가했습니다.");
+ draw();
+});
+$("closeReceipt").addEventListener("click",()=>$("receiptModal").classList.remove("show"));
+$("receiptModal").addEventListener("click",e=>{if(e.target===$("receiptModal"))$("receiptModal").classList.remove("show")});
+setInterval(()=>{if(!state.running)draw();},1000);
+draw();
+})();
+</script>
+</body>
+</html>
