@@ -173,7 +173,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 
  <div class="statusline">
   <span><strong>운행 상태</strong>　<span id="message">운행 시작을 누르면 미터기가 작동합니다.</span></span>
-  <span><strong>요금 기준</strong>　2km / 4,800원 · 거리 132m 또는 저속 33초 / 100원</span>
+  <span><strong>요금 기준</strong>　2km / 4,800원 · 이후 거리 132m + 저속 33초 각각 100원</span>
  </div>
 
  <details class="details">
@@ -186,7 +186,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
    <div class="setting">심야 할증<b>24~02시 30%</b></div>
    <div class="setting">시외 / 복합<b>30% / 40~50%</b></div>
   </div>
-  <p style="font-size:11px;line-height:1.6;color:#849194;margin:0 0 14px">GPS 연결 시 15km/h 초과 구간은 실제 거리, 15km/h 이하 구간은 시간환산거리로 누적합니다. 기본 2km 상당 이후 132m마다 100원입니다. GPS가 끊기거나 사용할 수 없으면 이동거리는 멈추고 33초당 132m에 해당하는 시간환산거리로 계산합니다. 실제 영업용 검정 미터기의 펄스·절사·복합 계산과 완전히 동일하지 않은 개인용 시뮬레이터입니다.</p>
+  <p style="font-size:11px;line-height:1.6;color:#849194;margin:0 0 14px">GPS 연결 시 실제 주행거리는 속도와 관계없이 거리요금에 반영합니다. 기본 2km 이후 132m마다 100원이며, 동시에 15km/h 이하에서는 33초마다 시간요금 100원을 별도로 더합니다. GPS 미수신 시에는 시간환산 모드로 동작합니다. 실제 영업용 검정 미터기의 펄스·절사·복합 계산과 완전히 동일하지 않은 개인용 시뮬레이터입니다.</p>
  </details>
 
  <footer class="bottom"><span>BUSAN · MEDIUM TAXI · PERSONAL SIMULATOR</span><span id="footerStatus">LOCAL TIME AUTO SURCHARGE</span></footer>
@@ -207,7 +207,7 @@ const $=id=>document.getElementById(id);
 const TARIFF={base:4800,baseDistanceM:2000,distanceStepM:132,timeStepSec:33,stepFare:100,slowLimitKmh:15};
 let state={
  running:false,startedAt:0,elapsedMs:0,distanceM:0,speedKmh:0,lastFix:null,
- distanceRemainder:0,timeRemainder:0,meterDistanceM:0,fareSteps:0,baseFare:4800,extraFare:0,totalFare:4800,
+ distanceRemainder:0,timeRemainder:0,meterDistanceM:0,fareSteps:0,distanceFareSteps:0,baseFare:4800,extraFare:0,totalFare:4800,
  gpsAvailable:false,gpsEverFixed:false,lastGpsAt:0,watchId:null,timerId:null,lastTick:0,
  outtown:false,manualGpsFallback:false,tripStartedAt:null
 };
@@ -227,9 +227,20 @@ function addFareStep(at=new Date()){
  state.fareSteps++;
 }
 function addMeterProgress(meters,at=new Date()){
+ // GPS 거리(또는 GPS 미수신 시 시간환산 거리)만 기본거리 2km를 채웁니다.
  state.meterDistanceM+=meters;
- while(state.meterDistanceM>=TARIFF.baseDistanceM+(state.fareSteps+1)*TARIFF.distanceStepM){
+ while(state.meterDistanceM>=TARIFF.baseDistanceM+(state.distanceFareSteps+1)*TARIFF.distanceStepM){
   addFareStep(at);
+  state.distanceFareSteps++;
+ }
+}
+function addLowSpeedTime(dt,at=new Date()){
+ // 기본거리 2km를 채운 뒤, 15km/h 이하 구간의 시간요금을 거리요금과 별도로 누적합니다.
+ if(state.meterDistanceM<TARIFF.baseDistanceM || dt<=0)return;
+ state.timeRemainder+=dt;
+ while(state.timeRemainder>=TARIFF.timeStepSec){
+  addFareStep(at);
+  state.timeRemainder-=TARIFF.timeStepSec;
  }
 }
 function currentElapsedMs(){return state.elapsedMs+(state.running?Date.now()-state.startedAt:0)}
@@ -337,8 +348,14 @@ function tick(){
  // GPS 이동거리는 속도와 관계없이 카운터에서 차감하고,
  // 15km/h 이하일 때는 132m / 33초의 시간환산 거리도 추가 차감합니다.
  // GPS 미수신 시에는 실제 거리값이 없으므로 시간환산 거리만 차감합니다.
- if(!state.gpsAvailable || state.speedKmh<=TARIFF.slowLimitKmh){
-  addMeterProgress(dt*(TARIFF.distanceStepM/TARIFF.timeStepSec),new Date(now));
+ if(!state.gpsAvailable){
+  // GPS 미수신 시에는 15km/h 이하로 간주하는 시간모드: 거리환산은 기본거리 진행용,
+  // 시간요금은 기본거리 2km 이후에만 별도 누적합니다.
+  const fallbackMeters=dt*(TARIFF.distanceStepM/TARIFF.timeStepSec);
+  addMeterProgress(fallbackMeters,new Date(now));
+  addLowSpeedTime(dt,new Date(now));
+ }else if(state.speedKmh<=TARIFF.slowLimitKmh){
+  addLowSpeedTime(dt,new Date(now));
  }
  draw();
 }
@@ -346,7 +363,7 @@ function start(){
  if(state.running)return;
  state.running=true;state.startedAt=Date.now();state.lastTick=Date.now();
  state.tripStartedAt=new Date();state.lastFix=null;state.gpsAvailable=false;
- state.distanceM=0;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;
+ state.distanceM=0;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;state.distanceFareSteps=0;
  state.extraFare=0;state.baseFare=Math.round(TARIFF.base*(1+surchargeRate(state.tripStartedAt)));
  state.totalFare=state.baseFare;state.elapsedMs=0;
  startGps();
@@ -372,7 +389,7 @@ function reset(){
   if(state.timerId!==null)clearInterval(state.timerId);
  }
  state.running=false;state.startedAt=0;state.elapsedMs=0;state.distanceM=0;state.speedKmh=0;
- state.lastFix=null;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;state.extraFare=0;
+ state.lastFix=null;state.distanceRemainder=0;state.timeRemainder=0;state.meterDistanceM=0;state.fareSteps=0;state.distanceFareSteps=0;state.extraFare=0;
  state.baseFare=TARIFF.base;state.totalFare=TARIFF.base;state.gpsAvailable=false;state.lastGpsAt=0;
  state.watchId=null;state.timerId=null;state.outtown=false;state.manualGpsFallback=false;
  $("receiptModal").classList.remove("show");
