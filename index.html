@@ -54,7 +54,7 @@ function distance(a,b,c,d){const r=x=>x*Math.PI/180,R=6371;let x=r(c-a),y=r(d-b)
 $('start').onclick=begin;$('stop').onclick=end;$('reset').onclick=reset;
 $('night').onclick=()=>{night=!night;$('night').textContent='심야 할증 '+(night?'ON':'OFF');$('night').classList.toggle('active',night);calc()};
 $('out').onclick=()=>{out=!out;$('out').textContent='시외 할증 '+(out?'ON':'OFF');$('out').classList.toggle('active',out);calc()};
-$('test').onclick=()=>{if(!running){meters+=1000;seconds+=60;calc()}};
+$('test').onclick=()=>{meters+=1000;calc();$('gps').textContent='시험 주행 +1 km 반영';};
 setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('ko-KR',{hour12:false}),1000);calc();
 })();
 </script></body></html>
