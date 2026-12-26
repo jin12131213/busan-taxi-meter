@@ -55,20 +55,20 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .side-btn small{display:block;font-size:10px;color:#8f9da0;font-weight:400;margin-top:4px}
 .statusline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:#111619;color:#9eaaad;font-size:12px}
 .statusline strong{color:#dce5e4;font-weight:700}
-.horse-stage{width:clamp(92px,19vw,190px);height:clamp(72px,13vw,140px);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
-.horse-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #00e6d8aa)}
-.horse-body{fill:#c8d5d4}
-.horse-leg{fill:#c8d5d4;transform-box:fill-box;transform-origin:top center}
-.is-running .horse-body{animation:horse-bounce var(--horse-speed,.32s) infinite ease-in-out}
-.is-running .leg-front-a{animation:leg-front-a var(--horse-speed,.32s) infinite ease-in-out}
-.is-running .leg-front-b{animation:leg-front-b var(--horse-speed,.32s) infinite ease-in-out}
-.is-running .leg-back-a{animation:leg-back-a var(--horse-speed,.32s) infinite ease-in-out}
-.is-running .leg-back-b{animation:leg-back-b var(--horse-speed,.32s) infinite ease-in-out}
-@keyframes horse-bounce{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
-@keyframes leg-front-a{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-38deg)}}
-@keyframes leg-front-b{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(30deg)}}
-@keyframes leg-back-a{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(35deg)}}
-@keyframes leg-back-b{0%,100%{transform:rotate(34deg)}50%{transform:rotate(-28deg)}}to{transform:translateY(-3px) rotate(2deg)}}
+.horse-stage{width:clamp(110px,21vw,205px);height:clamp(78px,14vw,138px);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.horse-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px #56dfe088)}
+.horse-silhouette{fill:#cbd8d8}
+.horse-leg-group{transform-box:view-box;transform-origin:0 0}
+.is-running .horse-body-group{animation:horse-bob var(--horse-cycle,1.2s) infinite ease-in-out}
+.is-running .leg-a{animation:leg-a var(--horse-cycle,1.2s) infinite ease-in-out;transform-origin:103px 67px}
+.is-running .leg-b{animation:leg-b var(--horse-cycle,1.2s) infinite ease-in-out;transform-origin:116px 67px}
+.is-running .leg-c{animation:leg-c var(--horse-cycle,1.2s) infinite ease-in-out;transform-origin:54px 67px}
+.is-running .leg-d{animation:leg-d var(--horse-cycle,1.2s) infinite ease-in-out;transform-origin:67px 67px}
+@keyframes horse-bob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@keyframes leg-a{0%,100%{transform:rotate(27deg)}50%{transform:rotate(-32deg)}}
+@keyframes leg-b{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(26deg)}}
+@keyframes leg-c{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(31deg)}}
+@keyframes leg-d{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-24deg)}}
 .bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667276;font-size:11px}
 .details{border:1px solid var(--line);border-radius:9px;background:#111619;padding:0 14px}
 .details summary{padding:13px 0;cursor:pointer;color:#cbd4d3;font-size:13px;font-weight:700}
@@ -126,17 +126,26 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
    </div>
    <div class="fare-row">
     <div class="horse-stage" aria-label="달리는 말 애니메이션">
-     <svg class="horse-svg" viewBox="0 0 220 130" role="img" aria-label="질주하는 말">
-      <g class="horse-body">
-       <path fill="#c8d5d4" d="M43 61 L22 51 L8 59 L18 42 L38 35 L57 19 L78 24 L91 12 L105 25 L129 27 Q148 18 160 28 L176 21 L190 25 L183 39 L166 45 Q159 58 146 62 L135 69 L116 72 L93 67 L73 75 L57 70 Z"/>
-       <path fill="#c8d5d4" d="M151 31 Q158 7 178 8 L192 15 L204 13 L199 25 L185 32 L173 47 L160 46 Z"/>
-       <path fill="#c8d5d4" d="M48 49 Q21 30 8 42 Q24 40 34 58 Q19 62 4 56 Q19 76 48 65 Z"/>
-       <path fill="#c8d5d4" d="M88 25 Q78 6 65 8 L74 23 L58 17 L72 34 Z"/>
+     <svg class="horse-svg" viewBox="0 0 220 130" role="img" aria-label="달리는 말">
+      <g class="horse-body-group">
+       <!-- 꼬리 -->
+       <path class="horse-silhouette" d="M48 48 Q25 32 14 20 Q19 39 33 52 Q18 51 8 61 Q29 64 48 58 Z"/>
+       <!-- 몸통 -->
+       <path class="horse-silhouette" d="M43 43 Q58 29 91 31 L126 34 Q143 36 151 49 L143 69 L119 76 L76 74 L49 65 Z"/>
+       <!-- 목과 머리 -->
+       <path class="horse-silhouette" d="M125 43 Q139 20 151 12 L174 12 Q184 15 193 10 L204 16 L197 28 L181 31 L169 47 L151 57 Z"/>
+       <path class="horse-silhouette" d="M151 15 L145 2 L157 10 L165 1 L168 13 Z"/>
+       <!-- 갈기 -->
+       <path class="horse-silhouette" d="M125 39 Q119 23 132 12 L137 25 L146 8 L149 24 L158 15 L151 39 Z"/>
+       <!-- 앞다리 -->
+       <g class="horse-leg-group leg-a"><path class="horse-silhouette" d="M108 67 L118 69 L126 91 L143 105 L137 111 L116 100 L103 78 Z"/></g>
+       <g class="horse-leg-group leg-b"><path class="horse-silhouette" d="M119 68 L128 68 L132 91 L124 113 L116 111 L122 89 Z"/></g>
+       <!-- 뒷다리 -->
+       <g class="horse-leg-group leg-c"><path class="horse-silhouette" d="M56 63 L67 66 L65 88 L49 108 L41 104 L54 82 Z"/></g>
+       <g class="horse-leg-group leg-d"><path class="horse-silhouette" d="M69 65 L79 66 L88 88 L81 111 L72 109 L77 87 Z"/></g>
+       <!-- 눈 -->
+       <circle cx="190" cy="20" r="2.2" fill="#071012"/>
       </g>
-      <g class="horse-leg leg-front-a"><path class="horse-leg" d="M126 65 L137 68 L150 94 L169 105 L164 111 L143 103 L127 82 Z"/></g>
-      <g class="horse-leg leg-front-b"><path class="horse-leg" d="M140 64 L150 65 L151 91 L139 111 L131 108 L138 88 Z"/></g>
-      <g class="horse-leg leg-back-a"><path class="horse-leg" d="M68 67 L81 68 L78 91 L62 108 L53 104 L66 84 Z"/></g>
-      <g class="horse-leg leg-back-b"><path class="horse-leg" d="M82 67 L92 67 L102 88 L94 111 L85 109 L91 88 Z"/></g>
      </svg>
     </div>
     <div class="fare" id="fare">4,800</div><div class="currency">원</div>
@@ -237,8 +246,13 @@ function timeText(ms){
 function setMessage(msg){$("message").textContent=msg}
 function draw(){
  const rate=surchargeRate();
- const gallopDuration=Math.max(.12,Math.min(.8,.8-(state.speedKmh/180)*.68));
- document.documentElement.style.setProperty("--horse-speed",gallopDuration.toFixed(2)+"s");
+ const speed=Math.max(0,state.speedKmh||0);
+ let gallopCycle;
+ if(speed<1) gallopCycle=1.2;
+ else if(speed<=30) gallopCycle=.58;
+ else if(speed<=60) gallopCycle=.32;
+ else gallopCycle=.17;
+ document.documentElement.style.setProperty("--horse-cycle",gallopCycle+"s");
  const baseSurcharge=Math.floor(TARIFF.base*rate);
  state.totalFare=TARIFF.base+baseSurcharge+state.extraFare;
  $("fare").textContent=fmt(state.totalFare);
